@@ -1,0 +1,96 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.9rem;
+    /* Dark cyberpunk theme - always dark */
+    --background: 0.08 0 0;
+    --foreground: 0.97 0 0;
+    --card: 0.11 0.004 270;
+    --card-foreground: 0.97 0 0;
+    --popover: 0.13 0.004 270;
+    --popover-foreground: 0.97 0 0;
+    /* Primary = neon red #E11D2E → oklch(0.53 0.22 27) */
+    --primary: 0.53 0.22 27;
+    --primary-foreground: 0.99 0 0;
+    --secondary: 0.16 0.004 270;
+    --secondary-foreground: 0.97 0 0;
+    --muted: 0.15 0.003 270;
+    --muted-foreground: 0.65 0.005 270;
+    --accent: 0.72 0.16 210;
+    --accent-foreground: 0.08 0 0;
+    --destructive: 0.53 0.22 27;
+    --destructive-foreground: 0.99 0 0;
+    --border: 0.2 0.004 270;
+    --input: 0.18 0.004 270;
+    --ring: 0.53 0.22 27;
+    --chart-1: 0.53 0.22 27;
+    --chart-2: 0.72 0.16 210;
+    --chart-3: 0.65 0.18 150;
+    --chart-4: 0.75 0.15 60;
+    --chart-5: 0.6 0.2 300;
+    --sidebar: 0.1 0.003 270;
+    --sidebar-foreground: 0.97 0 0;
+    --sidebar-primary: 0.53 0.22 27;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.15 0.003 270;
+    --sidebar-accent-foreground: 0.97 0 0;
+    --sidebar-border: 0.2 0.004 270;
+    --sidebar-ring: 0.53 0.22 27;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Orbitron", monospace;
+  }
+}
+
+@layer utilities {
+  .glow-red {
+    box-shadow: 0 0 12px rgba(225, 29, 46, 0.5), 0 0 30px rgba(225, 29, 46, 0.2);
+  }
+  .glow-red-text {
+    text-shadow: 0 0 10px rgba(225, 29, 46, 0.7);
+  }
+  .glow-cyan {
+    box-shadow: 0 0 12px rgba(53, 198, 255, 0.5);
+  }
+  .card-red-border {
+    border: 1px solid oklch(0.53 0.22 27);
+    box-shadow: 0 0 8px rgba(225, 29, 46, 0.3);
+  }
+  .section-gradient {
+    background: linear-gradient(135deg, #0a0a0a 0%, #12050a 50%, #0a0a0a 100%);
+  }
+  .section-dark {
+    background: #0d0d10;
+  }
+
+  /* Live price ticker scrolling animation */
+  .ticker-track {
+    display: inline-block;
+    white-space: nowrap;
+    animation: ticker-scroll 20s linear infinite;
+  }
+
+  @keyframes ticker-scroll {
+    0% {
+      transform: translateX(100vw);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+}
